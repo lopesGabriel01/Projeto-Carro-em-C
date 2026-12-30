@@ -1,11 +1,13 @@
 #include "carro.h"
 #include<stdio.h>
 #include <stdlib.h>
+#include <ctype.h>
 
 
 
 void inicializar_carro(CARRO *c);
 
+// Funcao que inicializa o carro com os valores quen eu quero, nivel de gasolina, RPM, setas e etc.
 void inicializar_carro(CARRO *c){
     c->odometro = 0;
     c->velocidade = 0;
@@ -25,6 +27,7 @@ void inicializar_carro(CARRO *c){
     return;
 }
 
+//Função que gera o painel do carro
 void mostrar_painel( CARRO *c);
 
 void mostrar_painel( CARRO *c){
@@ -37,7 +40,7 @@ void mostrar_painel( CARRO *c){
     
     return;
 }
-
+// Função que liga ou desliga o carro
 void ligar_desligar_motor(CARRO *carro);
 
 void ligar_desligar_motor(CARRO *carro){
@@ -51,17 +54,41 @@ void ligar_desligar_motor(CARRO *carro){
     }
 }
 
+//Função que controla a troca de marcha do carro automatico
+//Lembrando que o controle de marcha da 1 até a 5 só é feita na posição D
 void trocar_cambio(CARRO *carro, char posicao){
     if((posicao == 'P' || posicao == 'R') && carro->velocidade == 0){
-        carro->c1.cambio_posicao = 'posicao';
+        carro->c1.cambio_posicao = posicao;
     }
-    else
-        carro->c1.cambio_posicao = 'posicao';
-
+    else if (posicao == 'D' || posicao == 'N'){
+        carro->c1.cambio_posicao = posicao;
+    }
     
+    if(carro->c1.cambio_posicao  == 'D'){
+        carro->c1.marcha_atual = 1;
+    }
+    else if(carro->c1.cambio_posicao  == 'P' || carro->c1.cambio_posicao  == 'R'|| carro->c1.cambio_posicao  == 'N'){
+        carro->c1.marcha_atual = 0;
+    }
 
     return;
 }
+
+void acelerar(CARRO *carro1, char tecla){
+    if(tecla == 'W'){
+        carro1->velocidade = carro1->velocidade + 1;
+        carro1->m1.RPM = carro1->m1.RPM + 100;
+    }
+}
+
+void frear(CARRO *carro1, char tecla){
+    if(tecla == 's' && carro1->m1.RPM > 850){
+        carro1->velocidade = carro1->velocidade - 1;
+        carro1->m1.RPM = carro1->m1.RPM - 100;
+    }
+}
+
+
 
 int main(){
     CARRO carro1;
@@ -75,12 +102,26 @@ int main(){
         mostrar_painel(&carro1);
 
         scanf(" %c", &teclacontrole);
+        teclacontrole = toupper(teclacontrole); // essa tecla pega sua versão minuscula e joga tudo pra versão maiuscla
 
         if(teclacontrole == '1'){
             ligar_desligar_motor(&carro1);
             
         }
-        system("cls");   // precisa de #include <stdlib.h> no topo
+        else if(teclacontrole == 'D' || teclacontrole == 'P' || teclacontrole == 'N'|| teclacontrole == 'R'){
+            trocar_cambio(&carro1, teclacontrole);
+        }
+        else if (teclacontrole == 'W'){
+            acelerar(&carro1, teclacontrole);
+        }
+        else if (teclacontrole == 's'){
+            frear(&carro1, teclacontrole);
+        }
+        
+
+
+
+        system("cls");  // Limpa o painel no final
     }
 
     printf("\nVoce Saiu do Programa!");
