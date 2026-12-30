@@ -35,6 +35,7 @@ void mostrar_painel( CARRO *c){
     
     printf("Velocidade: %.1f             RPM: %.0f", c->velocidade, c->m1.RPM);
     printf("\nCombustivel: %.1f          marcha: %c\n", c->m1.combustivel, c->c1.cambio_posicao);
+    printf("\nMarcha: %d\n", c->c1.marcha_atual);
 
     
     
@@ -62,6 +63,7 @@ void trocar_cambio(CARRO *carro, char posicao){
     }
     else if (posicao == 'D' || posicao == 'N'){
         carro->c1.cambio_posicao = posicao;
+        carro->c1.marcha_atual = 1;
     }
     
     if(carro->c1.cambio_posicao  == 'D'){
@@ -86,6 +88,16 @@ void frear(CARRO *carro1){
         carro1->velocidade = carro1->velocidade - 1;
         carro1->m1.RPM = carro1->m1.RPM - 100;
     }
+}
+
+void atualizar_marchas(CARRO *carro1){
+
+    if (carro1->m1.RPM > 3500 && carro1->c1.marcha_atual < 5 ){
+        carro1->m1.RPM = 1500;
+        carro1->c1.marcha_atual = carro1->c1.marcha_atual +1;
+    }
+    
+
 }
 
 
@@ -116,6 +128,10 @@ int main(){
         }
         else if (teclacontrole == 'S'){
             frear(&carro1);
+        }
+        
+        if(carro1.c1.cambio_posicao == 'D'){
+            atualizar_marchas(&carro1);
         }
         
 
