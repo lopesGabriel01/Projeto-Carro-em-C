@@ -1,5 +1,6 @@
 #include "carro.h"
 #include<stdio.h>
+#include <stdlib.h>
 
 
 
@@ -37,14 +38,53 @@ void mostrar_painel( CARRO *c){
     return;
 }
 
+void ligar_desligar_motor(CARRO *carro);
 
+void ligar_desligar_motor(CARRO *carro){
+    if(carro->m1.ligado == false ){
+        carro->m1.ligado = true;
+        carro->m1.RPM = 850;
+    }
+    else if (carro->m1.ligado == true ){
+        carro->m1.ligado = false;
+        carro->m1.RPM = 0;
+    }
+}
 
+void trocar_cambio(CARRO *carro, char posicao){
+    if((posicao == 'P' || posicao == 'R') && carro->velocidade == 0){
+        carro->c1.cambio_posicao = 'posicao';
+    }
+    else
+        carro->c1.cambio_posicao = 'posicao';
+
+    
+
+    return;
+}
 
 int main(){
     CARRO carro1;
-
+    char teclacontrole = 'x';
     inicializar_carro(&carro1);
-    mostrar_painel(&carro1);
+
+    printf("\nAperte '1' para ligar/desligar o veiculo \n");
+
+    while (teclacontrole != '0'){
+
+        mostrar_painel(&carro1);
+
+        scanf(" %c", &teclacontrole);
+
+        if(teclacontrole == '1'){
+            ligar_desligar_motor(&carro1);
+            
+        }
+        system("cls");   // precisa de #include <stdlib.h> no topo
+    }
+
+    printf("\nVoce Saiu do Programa!");
+    
 
 
 
