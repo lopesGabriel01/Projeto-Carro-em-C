@@ -74,15 +74,15 @@ void trocar_cambio(CARRO *carro, char posicao){
     return;
 }
 
-void acelerar(CARRO *carro1, char tecla){
-    if(tecla == 'W'){
+void acelerar(CARRO *carro1){
+        
         carro1->velocidade = carro1->velocidade + 1;
         carro1->m1.RPM = carro1->m1.RPM + 100;
-    }
+    
 }
 
-void frear(CARRO *carro1, char tecla){
-    if(tecla == 's' && carro1->m1.RPM > 850){
+void frear(CARRO *carro1){
+    if(carro1->m1.RPM > 850 && carro1->velocidade > 0){
         carro1->velocidade = carro1->velocidade - 1;
         carro1->m1.RPM = carro1->m1.RPM - 100;
     }
@@ -111,11 +111,11 @@ int main(){
         else if(teclacontrole == 'D' || teclacontrole == 'P' || teclacontrole == 'N'|| teclacontrole == 'R'){
             trocar_cambio(&carro1, teclacontrole);
         }
-        else if (teclacontrole == 'W'){
-            acelerar(&carro1, teclacontrole);
+        else if ((teclacontrole == 'W') && carro1.m1.combustivel > 0 && carro1.m1.ligado == true && carro1.c1.cambio_posicao == 'D'){
+            acelerar(&carro1);
         }
-        else if (teclacontrole == 's'){
-            frear(&carro1, teclacontrole);
+        else if (teclacontrole == 'S'){
+            frear(&carro1);
         }
         
 
