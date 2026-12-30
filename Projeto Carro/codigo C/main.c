@@ -96,7 +96,10 @@ void atualizar_marchas(CARRO *carro1){
         carro1->m1.RPM = 1500;
         carro1->c1.marcha_atual = carro1->c1.marcha_atual +1;
     }
-    
+    else if(carro1->m1.RPM < 1300 && carro1->c1.marcha_atual > 1){
+        carro1->m1.RPM = 3500;
+        carro1->c1.marcha_atual = carro1->c1.marcha_atual - 1;
+    }
 
 }
 
@@ -129,7 +132,7 @@ int main(){
         else if (teclacontrole == 'S'){
             frear(&carro1);
         }
-        
+
         if(carro1.c1.cambio_posicao == 'D'){
             atualizar_marchas(&carro1);
         }
